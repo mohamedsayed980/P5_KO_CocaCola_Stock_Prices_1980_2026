@@ -52,8 +52,8 @@ def init_state():
         if k not in st.session_state:
             st.session_state[k] = v
 
-#init_state()
-#S = st.session_state   # shorthand
+init_state()
+S = st.session_state   # shorthand
 # =============================================================================
 # D — HELPER UTILITIES
 # =============================================================================
@@ -97,8 +97,8 @@ GREEN  = "#2e7d32"
 RED    = "#c62828"
 TEAL   = "#00695c"
 
-init_state()
-S = st.session_state   # shorthand
+#init_state()
+#S = st.session_state   # shorthand
 # =============================================================================
 #-------------------------------------------------------
 import pandas as pd
