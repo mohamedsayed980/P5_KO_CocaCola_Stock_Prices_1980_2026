@@ -52,9 +52,54 @@ def init_state():
         if k not in st.session_state:
             st.session_state[k] = v
 
+#init_state()
+#S = st.session_state   # shorthand
+# =============================================================================
+# D — HELPER UTILITIES
+# =============================================================================
+
+def get_numeric_cols(df):
+    return df.select_dtypes(include=[np.number]).columns.tolist()
+
+def get_cat_cols(df):
+    return df.select_dtypes(include=["object", "category"]).columns.tolist()
+
+def outlier_lamp_html(pct):
+    if pct < 2:
+        return '<span class="badge-green">🟢 Clean (&lt;2%)</span>'
+    elif pct <= 10:
+        return f'<span class="badge-yellow">🟡 Moderate ({pct:.1f}%)</span>'
+    else:
+        return f'<span class="badge-red">🔴 Severe ({pct:.1f}%)</span>'
+
+def fig_to_bytes(fig):
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=150, bbox_inches="tight")
+    buf.seek(0)
+    return buf
+
+# Set a consistent matplotlib style
+plt.rcParams.update({
+    "axes.spines.top"   : False,
+    "axes.spines.right" : False,
+    "axes.grid"         : True,
+    "grid.alpha"        : 0.3,
+    "font.family"       : "DejaVu Sans",
+    "axes.labelcolor"   : "#1a237e",
+    "axes.titlecolor"   : "#1a237e",
+    "xtick.color"       : "#555",
+    "ytick.color"       : "#555",
+})
+
+BLUE   = "#1565c0"
+ORANGE = "#e65100"
+GREEN  = "#2e7d32"
+RED    = "#c62828"
+TEAL   = "#00695c"
+
 init_state()
 S = st.session_state   # shorthand
-
+# =============================================================================
 #-------------------------------------------------------
 import pandas as pd
 import numpy as np
@@ -202,48 +247,6 @@ with st.container():
  
 st.markdown("---") 
 
-# =============================================================================
-# D — HELPER UTILITIES
-# =============================================================================
-
-def get_numeric_cols(df):
-    return df.select_dtypes(include=[np.number]).columns.tolist()
-
-def get_cat_cols(df):
-    return df.select_dtypes(include=["object", "category"]).columns.tolist()
-
-def outlier_lamp_html(pct):
-    if pct < 2:
-        return '<span class="badge-green">🟢 Clean (&lt;2%)</span>'
-    elif pct <= 10:
-        return f'<span class="badge-yellow">🟡 Moderate ({pct:.1f}%)</span>'
-    else:
-        return f'<span class="badge-red">🔴 Severe ({pct:.1f}%)</span>'
-
-def fig_to_bytes(fig):
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", dpi=150, bbox_inches="tight")
-    buf.seek(0)
-    return buf
-
-# Set a consistent matplotlib style
-plt.rcParams.update({
-    "axes.spines.top"   : False,
-    "axes.spines.right" : False,
-    "axes.grid"         : True,
-    "grid.alpha"        : 0.3,
-    "font.family"       : "DejaVu Sans",
-    "axes.labelcolor"   : "#1a237e",
-    "axes.titlecolor"   : "#1a237e",
-    "xtick.color"       : "#555",
-    "ytick.color"       : "#555",
-})
-
-BLUE   = "#1565c0"
-ORANGE = "#e65100"
-GREEN  = "#2e7d32"
-RED    = "#c62828"
-TEAL   = "#00695c"
 
 # =============================================================================
 # E — HEADER
